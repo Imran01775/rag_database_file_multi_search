@@ -1,9 +1,10 @@
 from app.schemas.hybrid_search_response import Hybrid_Search_Response
 from sentence_transformers import CrossEncoder
 from torch.special import round
+from typing import List
 
 class HybridSearchService:
-    def hybrid_search(vector_keyword_response: List[Hybrid_Search_Response], question: string, limit: int = 5):
+    def hybrid_search(vector_keyword_response: List[Hybrid_Search_Response], question: str, limit: int = 5):
         reranked = []
         pairs = [
             [question, result['comment']]

@@ -12,7 +12,7 @@ class Document_Search_Service:
     async def get_document_search_result(file: File(...), question: str, vector_weight: float,
                                          keyword_wight: float,
                                          vector_keyword_threshold_limit: float,
-                                         limit: integer):
+                                         limit: int):
         searchResult = await Document_Search_Service.common_docuemnt_search_process(file, question, vector_weight,
                                                                                     keyword_wight,
                                                                                     vector_keyword_threshold_limit,
@@ -23,7 +23,7 @@ class Document_Search_Service:
     async def get_document_database_search_result(file: File(...), question: str, db: Session, vector_weight: float,
                                                   keyword_wight: float,
                                                   vector_keyword_threshold_limit: float,
-                                                  limit: integer):
+                                                  limit: int):
         searchResult = await Document_Search_Service.common_docuemnt_search_process(file, question, vector_weight,
                                                                                     keyword_wight,
                                                                                     vector_keyword_threshold_limit,
@@ -46,7 +46,7 @@ class Document_Search_Service:
     async def common_docuemnt_search_process(file: File(...), question: str, vector_weight: float,
                                              keyword_wight: float,
                                              vector_keyword_threshold_limit: float,
-                                             limit: integer):
+                                             limit: int):
         processedFile = await FileProcessing.encode_split_file(file)
         searchResult = Document_Search.get_search_data(processedFile, question, vector_weight, keyword_wight,
                                                        vector_keyword_threshold_limit, limit)
